@@ -1,165 +1,668 @@
-<!-- LETTER -->
-<section class="page" id="letter">
- <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1400')">
-  <div class="hero-content">
-   <div class="subtitle">ENG MAXSUS SAHIFA</div>
-   <h1 class="script">Jasmina ♡</h1>
-   <p>Senga atalgan maktub...</p>
-   <button class="btn" onclick="openLetter()">Maktubni ochish 💌</button>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d18">
+<title>Jasmina World</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --gold:#e9c88e;
+  --pink:#efb5ce;
+  --dark:#100d18;
+  --muted:#c6bdc8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--dark);
+  color:white;
+  font-family:Manrope,Arial,sans-serif;
+  min-height:100vh;
+}
+
+button{font:inherit;cursor:pointer}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:16px 5%;
+  background:#100d18ed;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #ffffff18;
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  letter-spacing:2px;
+  color:var(--gold);
+  font-size:23px;
+}
+
+nav{display:flex;flex-wrap:wrap;gap:5px}
+
+nav button{
+  border:0;
+  background:transparent;
+  color:#c8bdcc;
+  padding:9px 12px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+nav button:hover,nav button.active{
+  color:var(--gold);
+  background:#e9c88e18;
+}
+
+.page{
+  display:none;
+  animation:appear .55s ease;
+}
+
+.page.active{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+  min-height:calc(100vh - 75px);
+  display:flex;
+  align-items:center;
+  padding:70px 9%;
+  background:
+  linear-gradient(90deg,#100d18ee 0%,#100d1899 55%,#100d1830),
+  url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85')
+  center/cover;
+}
+
+.hero-content{max-width:650px}
+
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:11px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+h1,h2,h3{
+  font-family:'Playfair Display',Georgia,serif;
+}
+
+.hero h1{
+  font-size:clamp(45px,8vw,86px);
+  line-height:1.08;
+  margin-bottom:22px;
+}
+
+.hero h1 span{color:var(--pink)}
+
+.hero p{
+  max-width:480px;
+  color:#e3dbe5;
+  line-height:1.9;
+  font-size:14px;
+}
+
+.gold-btn{
+  border:0;
+  border-radius:30px;
+  padding:15px 25px;
+  background:linear-gradient(110deg,#f0d6a8,#d6a9bd);
+  color:#241a24;
+  font-weight:800;
+  margin-top:28px;
+}
+
+.gold-btn:hover{filter:brightness(1.1)}
+
+.content{
+  max-width:1150px;
+  margin:auto;
+  padding:55px 6% 85px;
+}
+
+.heading{
+  font-size:clamp(30px,5vw,44px);
+  margin-bottom:12px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+
+.country-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+
+.country{
+  height:340px;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  background-size:cover;
+  background-position:center;
+  border:1px solid #ffffff24;
+  transition:.35s;
+  cursor:pointer;
+}
+
+.country:hover{transform:translateY(-7px)}
+
+.country:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 25%,#100d18ed 100%);
+}
+
+.country-info{
+  position:absolute;
+  z-index:2;
+  bottom:22px;
+  left:22px;
+  right:20px;
+}
+
+.country-info h3{font-size:27px;margin-bottom:8px}
+.country-info p{font-size:12px;color:#e2d9e4}
+
+.country-info button{
+  margin-top:15px;
+  background:transparent;
+  color:var(--gold);
+  border:1px solid #e9c88e99;
+  padding:10px 18px;
+  border-radius:20px;
+}
+
+.country-info button:hover{background:#e9c88e20}
+
+.turkey{
+  background-image:url('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=85');
+}
+.germany{
+  background-image:url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1000&q=85');
+}
+.spain{
+  background-image:url('https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1000&q=85');
+}
+.france{
+  background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=85');
+}
+.greece{
+  background-image:url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=85');
+}
+.swiss{
+  background-image:url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=85');
+}
+.dubai{
+  background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85');
+}
+
+/* Davlat haqida alohida sahifa */
+
+.country-hero{
+  min-height:calc(100vh - 70px);
+  display:flex;
+  align-items:flex-end;
+  padding:65px 8%;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+
+.country-hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#100d18 0%,#100d1855 70%,#100d1860);
+}
+
+.country-text{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+}
+
+.country-text .flag{font-size:48px}
+.country-text h2{
+  font-size:clamp(40px,7vw,72px);
+  margin:15px 0;
+}
+.country-text p{
+  color:#e7dfe8;
+  line-height:1.9;
+  font-size:14px;
+  max-width:570px;
+}
+
+.action-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+
+.back-btn{
+  border:1px solid #ffffff65;
+  background:#ffffff12;
+  color:white;
+  border-radius:25px;
+  padding:13px 20px;
+  margin-top:28px;
+}
+
+.back-btn:hover{background:#ffffff25}
+
+/* Eng chiroyli joy sahifasi */
+
+.landmark{
+  min-height:calc(100vh - 70px);
+  display:flex;
+  align-items:flex-end;
+  padding:60px 8%;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+
+.landmark:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#100d18 0%,#100d1866 65%,#100d1840);
+}
+
+.landmark-content{
+  position:relative;
+  max-width:700px;
+  z-index:2;
+}
+
+.landmark-content h2{
+  font-size:clamp(38px,7vw,70px);
+  margin:14px 0;
+}
+
+.landmark-content p{
+  color:#e7dfe8;
+  line-height:2;
+  font-size:14px;
+}
+
+.label{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:800;
+}
+
+.passport{
+  background:linear-gradient(145deg,#29213a,#171321);
+  border:1px solid #e9c88e66;
+  border-radius:25px;
+  padding:30px;
+  margin-top:25px;
+}
+
+.passport h2{
+  font-size:30px;
+  color:var(--gold);
+}
+
+.stamps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:12px;
+  margin-top:25px;
+}
+
+.stamp{
+  border:1px dashed #e9c88e99;
+  border-radius:14px;
+  text-align:center;
+  padding:15px 7px;
+  color:var(--gold);
+  font-size:12px;
+}
+
+.stamp span{display:block;font-size:27px;margin-bottom:8px}
+
+.letter{
+  text-align:center;
+  background:linear-gradient(145deg,#29213a,#171321);
+  padding:55px 25px;
+  border-radius:25px;
+  line-height:2;
+  border:1px solid #ffffff18;
+}
+
+.letter h2{
+  color:var(--pink);
+  font-size:38px;
+  margin:15px;
+}
+
+.letter p{
+  color:#e5dce7;
+  max-width:600px;
+  margin:12px auto;
+  font-size:14px;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#96899d;
+  font-size:11px;
+}
+
+@media(max-width:600px){
+  header{align-items:flex-start;flex-direction:column}
+  nav{width:100%}
+  nav button{font-size:10px;padding:8px}
+  .hero{padding:45px 7%;min-height:85vh}
+  .content{padding:40px 5% 65px}
+  .country{height:300px}
+  .country-hero,.landmark{padding:45px 7%;min-height:85vh}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ JASMINA WORLD</div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Bosh sahifa</button>
+    <button onclick="showPage('places',this)">Sayohatlar</button>
+    <button onclick="showPage('passport',this)">Pasport</button>
+    <button onclick="showPage('letter',this)">Maktub</button>
+  </nav>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A WORLD OF DREAMS</div>
+      <h1>Welcome to <span>Jasmina</span> World</h1>
+      <p>
+        Bu dunyoda ko‘plab go‘zal manzillar bor.
+        Har birining o‘z tarixi, o‘z sehri va o‘z hikoyasi bor.
+        Bu sayohat esa aynan sen uchun.
+      </p>
+      <button class="gold-btn" onclick="showPage('places')">
+        Sayohatni boshlash ✈
+      </button>
+    </div>
   </div>
- </div>
- <div class="card">
-  <div class="reveal" id="letterReveal">
-   <h3>Aziz Jasmina! ❤️</h3>
-   <div class="letter">
-    Dunyoda qancha go‘zal manzillar bo‘lmasin,
-    har bir insonning o‘z orzulari bor.
-    <br><br>
-    Senga esa cheksiz sayohatlar, quvonchli
-    kunlar va unutilmas xotiralar tilayman.
-    <br><br>
-    Har bir yangi tong senga yangi imkoniyat,
-    har bir yangi manzil esa yangi baxt olib kelsin.
-    <br><br>
-    Doimo kulib yur. Chunki hayotning eng
-    chiroyli manzili — baxtli lahzalardir.
-    <br><br>
-    <span style="color:#ff8ac8">Senga atab, mehr bilan... ♡</span>
-   </div>
-  </div>
- </div>
 </section>
+<section class="page" id="places">
+  <div class="content">
+    <div class="eyebrow">EXPLORE THE WORLD</div>
+    <h2 class="heading">Orzular xaritasi</h2>
+    <p class="subtitle">Bir manzilni tanla va uning go‘zalligini kashf et.</p>
+
+    <div class="country-grid" id="countryGrid"></div>
+  </div>
+</section>
+
+<section class="page" id="countryPage">
+  <div class="country-hero" id="countryHero">
+    <div class="country-text">
+      <div class="flag" id="countryFlag"></div>
+      <div class="eyebrow">DISCOVER THIS DESTINATION</div>
+      <h2 id="countryTitle"></h2>
+      <p id="countryDescription"></p>
+      <div class="action-row">
+        <button class="gold-btn" onclick="openLandmark()">
+          Pasportga muhr qo‘y ✦
+        </button>
+        <button class="back-btn" onclick="showPage('places')">
+          ← Orqaga
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="landmarkPage">
+  <div class="landmark" id="landmarkHero">
+    <div class="landmark-content">
+      <div class="label">✦ YOUR PASSPORT STAMP ✦</div>
+      <div class="flag" id="landmarkFlag"></div>
+      <h2 id="landmarkTitle"></h2>
+      <div class="label" id="landmarkCountry"></div>
+      <p id="landmarkDescription" style="margin-top:20px"></p>
+      <button class="gold-btn" onclick="showPage('passport')">
+        Pasportimni ko‘rish 📖
+      </button>
+      <button class="back-btn" onclick="showPage('places')">
+        Boshqa davlatlar →
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="passport">
+  <div class="content">
+    <div class="eyebrow">YOUR TRAVEL COLLECTION</div>
+    <h2 class="heading">Jasminaning sayohat pasporti</h2>
+    <p class="subtitle">Har bir muhr — yangi bir orzu va yangi bir manzil.</p>
+    <div class="passport">
+      <h2>DREAM PASSPORT ✦</h2>
+      <p style="color:var(--muted);margin-top:10px">TRAVELER: JASMINA</p>
+      <p style="color:var(--muted);margin-top:5px">WORLD DREAMER</p>
+      <div class="stamps" id="stamps"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="letter">
+  <div class="content">
+    <div class="letter">
+      <div style="font-size:50px">💌</div>
+      <h2>Jasminaga...</h2>
+      <p>
+        Senga oddiy sovg‘a emas, kichik bir dunyo
+        taqdim etmoqchi bo‘ldim.
+      </p>
+      <p>
+        Har doim orzu qil. Yangi joylarni ko‘r,
+        yangi xotiralar yarat va hayotingning
+        har bir kunidan go‘zallik top.
+      </p>
+      <p>
+        Bir kun kelib, bugun orzu qilgan barcha
+        manzillaringda bo‘lishingni tilayman.
+      </p>
+      <p style="color:var(--pink);font-size:22px;font-family:'Playfair Display'">
+        Eng yaxshi tilaklar bilan ❤️
+      </p>
+      <button class="gold-btn" onclick="showPage('places')">
+        Sayohatga qaytish ✈
+      </button>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<div class="modal" id="giftModal">
- <div class="modalbox">
-  <button class="close" onclick="closeGift()">×</button>
-  <div style="font-size:55px">🎁</div>
-  <h2 style="font:40px 'Great Vibes';color:#ff8ac8;margin:15px">Jasmina!</h2>
-  <p>Eng katta sovg‘a — hayotingdagi go‘zal xotiralar, samimiy insonlar va amalga oshgan orzular bo‘lsin. ❤️</p>
-  <button class="btn" onclick="closeGift()">Rahmat 💗</button>
- </div>
-</div>
-
-<div id="toast"></div>
-
-<footer>
- <p>JASMINA WORLD ✈️</p>
- <p style="margin-top:8px">SEN BILAN HAR BIR MANZIL — MAXSUS ❤️</p>
-</footer>
+<footer>JASMINA WORLD · MADE WITH ❤️</footer>
 
 <script>
-const destinations=[
- {id:'turkey',name:'Turkiya',flag:'🇹🇷',city:'Istanbul',photo:'photo-1524231757912-21f4fe3a7200',desc:'Bosfor va tarixiy ko‘chalar.',gift:'Jasmina, Istanbuldagi har bir tonging go‘zal va quvonchli bo‘lsin! ❤️'},
- {id:'germany',name:'Germaniya',flag:'🇩🇪',city:'Berlin',photo:'photo-1560969184-10fe8719e047',desc:'Tarix va zamonaviylik.',gift:'Orzularing seni eng go‘zal manzillarga olib borsin! ✨'},
- {id:'spain',name:'Ispaniya',flag:'🇪🇸',city:'Barselona',photo:'photo-1539037116277-4db20889f2d4',desc:'Quyosh va dengiz.',gift:'Hayoting doimo quyoshli kunlarga boy bo‘lsin! ☀️'},
- {id:'paris',name:'Fransiya',flag:'🇫🇷',city:'Parij',photo:'photo-1499856871958-5b9627545d1a',desc:'Eyfel minorasi va romantika.',gift:'Hayoting Parij chiroqlari kabi porlab tursin! 💗'},
- {id:'greece',name:'Gretsiya',flag:'🇬🇷',city:'Santorini',photo:'photo-1533105079780-92b9be482077',desc:'Moviy dengiz va oq uylar.',gift:'Har bir kuning dengiz kabi keng va go‘zal bo‘lsin! 💙'},
- {id:'swiss',name:'Shveytsariya',flag:'🇨🇭',city:'Alp tog‘lari',photo:'photo-1531366936337-7c912a4589a7',desc:'Tog‘lar va tabiat.',gift:'Orzularing tog‘lar kabi baland bo‘lsin! 🏔'},
- {id:'dubai',name:'Dubay',flag:'🇦🇪',city:'Dubay',photo:'photo-1512453979798-5ea266f8880c',desc:'Yorqin va zamonaviy shahar.',gift:'Eng katta orzularing ham amalga oshsin! ✨'}
-];
+const countries = {
+ turkey:{
+  name:"Turkiya",
+  flag:"🇹🇷",
+  city:"Istanbul",
+  place:"Galata minorasi",
+  description:"Istanbulning eng mashhur ramzlaridan biri. Bu yerdan Bosfor va tarixiy shahar manzarasini tomosha qilish mumkin.",
+  intro:"Turkiya — sharq va g‘arb uchrashadigan, qadimiy tarix va go‘zal manzaralarga boy mamlakat.",
+  bg:"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1800&q=85",
+  landmark:"https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1800&q=85"
+ },
+ germany:{
+  name:"Germaniya",
+  flag:"🇩🇪",
+  city:"Bavariya",
+  place:"Noyshvanshtayn qal'asi",
+  description:"Alp tog‘lari bag‘rida joylashgan ertaknamo qal'a. Uning go‘zal arxitekturasi va tabiat manzaralari juda mashhur.",
+  intro:"Germaniya — tarixiy qal'alar, zamonaviy shaharlar va ajoyib tabiat maskanlari mamlakati.",
+  bg:"https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1800&q=85",
+  landmark:"https://images.unsplash.com/photo-1594135890155-4d9e8b0b7a2a?auto=format&fit=crop&w=1800&q=85"
+ },
+ spain:{
+  name:"Ispaniya",
+  flag:"🇪🇸",
+  city:"Barselona",
+  place:"Sagrada Familia",
+  description:"Antoni Gaudi loyihalagan mashhur bazilika. Uning betakror me'morchiligi Barselonaning eng taniqli manzaralaridan biridir.",
+  intro:"Ispaniya — quyoshli sohillar, rang-barang me'morchilik va jonli madaniyat mamlakati.",
+  bg:"https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1800&q=85",
+  landmark:"https://images.unsplash.com/photo-1562883676-8c7feb83f09b?auto=format&fit=crop&w=1800&q=85"
+ },
+ france:{
+  name:"Fransiya",
+  flag:"🇫🇷",
+  city:"Parij",
+  place:"Eyfel minorasi",
+  description:"Parijning mashhur ramzi. Ayniqsa kechki chiroqlar ostida shahar manzarasi juda go‘zal ko‘rinadi.",
+  intro:"Fransiya — san'at, tarix, go‘zal arxitektura va unutilmas manzaralar mamlakati.",
+  bg:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=85",
+  landmark:"https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1800&q=85"
+ },
+ greece:{
+  name:"Gretsiya",
+  flag:"🇬🇷",
+  city:"Santorini",
+  place:"Oia qishlog‘i",
+  description:"Oq uylar, moviy gumbazlar va Egey dengiziga qaragan quyosh botishi. Santorinining eng mashhur manzaralaridan biri.",
+  intro:"Gretsiya — moviy dengiz, oq uylar, qadimiy tarix va go‘zal orollar mamlakati.",
+  bg:"https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=85",
+  landmark:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1800&q=85"
+ },
+ swiss:{
+  name:"Shveysariya",
+  flag:"🇨🇭",
+  city:"Alp tog‘lari",
+  place:"Matterhorn tog‘i",
+  description:"Dunyoga mashhur tog‘ cho‘qqisi. Uning atrofidagi qorli manzaralar tabiatning ajoyib mo‘jizasidir.",
+  intro:"Shveysariya — qorli tog‘lar, tiniq ko‘llar va ajoyib tabiat manzaralari mamlakati.",
+  bg:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=85",
+  landmark:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85"
+ },
+ dubai:{
+  name:"BAA",
+  flag:"🇦🇪",
+  city:"Dubay",
+  place:"Burj Xalifa",
+  description:"Dunyodagi eng baland binolardan biri. Uning tepasidan Dubayning zamonaviy manzarasini ko‘rish mumkin.",
+  intro:"BAA — zamonaviy me'morchilik, sahro manzaralari va ulkan osmono‘par binolar mamlakati.",
+  bg:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
+  landmark:"https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1800&q=85"
+ }
+};
 
+let selected="turkey";
 let visited=new Set();
 
-function enterSite(){
- const intro=document.getElementById('intro');
- intro.classList.add('hide');
- setTimeout(()=>intro.remove(),900);
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function go(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- const target=btn||document.querySelector('[data-page="'+id+'"]');
- if(target)target.classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
+function buildCountries(){
+ const grid=document.getElementById("countryGrid");
+ Object.entries(countries).forEach(([id,c])=>{
+  const card=document.createElement("div");
+  card.className="country";
+  card.style.backgroundImage=
+   "linear-gradient(0deg,#100d18ed,transparent 75%),url('"+c.bg+"')";
+  const info=document.createElement("div");
+  info.className="country-info";
+  const title=document.createElement("h3");
+  title.textContent=c.flag+" "+c.name;
+  const desc=document.createElement("p");
+  desc.textContent=c.city+" · Orzular manzili";
+  const btn=document.createElement("button");
+  btn.textContent="Sayohatni ko‘rish →";
+  btn.onclick=()=>openCountry(id);
+  info.append(title,desc,btn);
+  card.appendChild(info);
+  card.onclick=()=>openCountry(id);
+  grid.appendChild(card);
+ });
 }
 
-function showDestination(d){
- visited.add(d.id);
+function openCountry(id){
+ selected=id;
+ const c=countries[id];
+ document.getElementById("countryHero").style.backgroundImage=
+  "linear-gradient(0deg,#100d18 0%,#100d1860 75%),url('"+c.bg+"')";
+ document.getElementById("countryFlag").textContent=c.flag;
+ document.getElementById("countryTitle").textContent=c.name;
+ document.getElementById("countryDescription").textContent=c.intro;
+ showPage("countryPage");
+}
+ function openLandmark(){
+ const c=countries[selected];
+ visited.add(selected);
+ document.getElementById("landmarkHero").style.backgroundImage=
+  "linear-gradient(0deg,#100d18 0%,#100d1855 75%),url('"+c.landmark+"')";
+ document.getElementById("landmarkFlag").textContent=c.flag;
+ document.getElementById("landmarkTitle").textContent=c.place;
+ document.getElementById("landmarkCountry").textContent=c.city+" · "+c.name;
+ document.getElementById("landmarkDescription").textContent=c.description;
  updatePassport();
- document.getElementById('detailTitle').innerText=d.flag+' '+d.name;
- document.getElementById('detailCity').innerText=d.city;
- document.getElementById('detailPhoto').src='https://images.unsplash.com/'+d.photo+'?w=1000';
- document.getElementById('detailDesc').innerText=d.desc;
- document.getElementById('detailGift').innerText=d.gift;
- document.getElementById('detailGift').classList.remove('show');
- go('detail');
-}
-
-const detail=document.createElement('section');
-detail.id='detail';detail.className='page';
-detail.innerHTML=
- <div class="hero" style="background:linear-gradient(#08081366,#080813dd),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200') center/cover">
-  <div class="hero-content">
-   <div class="subtitle">YANGI MANZIL</div>
-   <h1 class="script" id="detailTitle"></h1>
-   <p id="detailCity"></p>
-   <button class="btn" onclick="revealDestination()">Sirli sovg‘ani och 🎁</button>
-  </div>
- </div>
- <div class="card">
-  <img id="detailPhoto" class="photo">
-  <h2 id="detailHeading">Bu manzil seni kutmoqda</h2>
-  <p id="detailDesc"></p>
-  <div id="detailGift" class="reveal"></div>
-  <button class="btn" onclick="go('places')">← Manzillarga qaytish</button>
- </div>;
-document.querySelector('main').appendChild(detail);
-
-function revealDestination(){
- const el=document.getElementById('detailGift');
- el.classList.add('show');
- for(let i=0;i<12;i++)heart();
-}
-
-function buildDestinations(){
- const grid=document.getElementById('destinationGrid');
- grid.innerHTML=destinations.map(d=>
- <div class="destination">
- <img loading="lazy" src="https://images.unsplash.com/${d.photo}?w=600" alt="${d.name}">
- <div class="info">
- <h3>${d.flag} ${d.name}</h3>
- <p>${d.city} — ${d.desc}</p>
- <button class="smallbtn" onclick="showDestination(destinations.find(x=>x.id==='${d.id}'))">Kashf etish →</button>
- </div></div>).join('');
+ showPage("landmarkPage");
 }
 
 function updatePassport(){
- document.getElementById('count').innerText=visited.size+' / 7';
- document.getElementById('stamps').innerHTML=destinations.map(d=>
- <div class="stamp" style="opacity:${visited.has(d.id)?1:.2}">
- ${d.flag}<small>${visited.has(d.id)?'OCHILDI':'SIRLI'}</small></div>
- ).join('');
+ const box=document.getElementById("stamps");
+ box.innerHTML="";
+ Object.entries(countries).forEach(([id,c])=>{
+  const stamp=document.createElement("div");
+  stamp.className="stamp";
+  const emoji=document.createElement("span");
+  emoji.textContent=c.flag;
+  const name=document.createElement("div");
+  name.textContent=c.name;
+  const status=document.createElement("div");
+  status.style.marginTop="7px";
+  status.textContent=visited.has(id)?"✓ MUHR OLINDI":"ORZUDAGI MANZIL";
+  stamp.append(emoji,name,status);
+  box.appendChild(stamp);
+ });
 }
 
-function surpriseToast(msg){
- const t=document.getElementById('toast');
- t.innerText=msg;t.style.display='block';
- setTimeout(()=>t.style.display='none',3000);
-}
-
-function openGift(){document.getElementById('giftModal').classList.add('show');for(let i=0;i<20;i++)heart()}
-function closeGift(){document.getElementById('giftModal').classList.remove('show')}
-function openLetter(){document.getElementById('letterReveal').classList.add('show');for(let i=0;i<15;i++)heart()}
-function randomPlace(){
- const d=destinations[Math.floor(Math.random()*destinations.length)];
- document.getElementById('randomResult').innerText=d.flag+' '+d.name+' — '+d.city;
- surpriseToast('Bugungi sirli manziling: '+d.name);
-}
-function heart(){
- const h=document.createElement('span');
- h.className='star';h.innerText=['❤️','💗','✨','♡'][Math.floor(Math.random()*4)];
- h.style.left=Math.random()*100+'vw';
- h.style.bottom='-20px';
- h.style.fontSize=(15+Math.random()*20)+'px';
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),5000);
-}
-buildDestinations();
+buildCountries();
 updatePassport();
-setInterval(()=>{if(Math.random()>.5)heart()},2500);
 </script>
+
 </body>
 </html>
