@@ -1,0 +1,165 @@
+<!-- LETTER -->
+<section class="page" id="letter">
+ <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1400')">
+  <div class="hero-content">
+   <div class="subtitle">ENG MAXSUS SAHIFA</div>
+   <h1 class="script">Jasmina ♡</h1>
+   <p>Senga atalgan maktub...</p>
+   <button class="btn" onclick="openLetter()">Maktubni ochish 💌</button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="reveal" id="letterReveal">
+   <h3>Aziz Jasmina! ❤️</h3>
+   <div class="letter">
+    Dunyoda qancha go‘zal manzillar bo‘lmasin,
+    har bir insonning o‘z orzulari bor.
+    <br><br>
+    Senga esa cheksiz sayohatlar, quvonchli
+    kunlar va unutilmas xotiralar tilayman.
+    <br><br>
+    Har bir yangi tong senga yangi imkoniyat,
+    har bir yangi manzil esa yangi baxt olib kelsin.
+    <br><br>
+    Doimo kulib yur. Chunki hayotning eng
+    chiroyli manzili — baxtli lahzalardir.
+    <br><br>
+    <span style="color:#ff8ac8">Senga atab, mehr bilan... ♡</span>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="modal" id="giftModal">
+ <div class="modalbox">
+  <button class="close" onclick="closeGift()">×</button>
+  <div style="font-size:55px">🎁</div>
+  <h2 style="font:40px 'Great Vibes';color:#ff8ac8;margin:15px">Jasmina!</h2>
+  <p>Eng katta sovg‘a — hayotingdagi go‘zal xotiralar, samimiy insonlar va amalga oshgan orzular bo‘lsin. ❤️</p>
+  <button class="btn" onclick="closeGift()">Rahmat 💗</button>
+ </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+ <p>JASMINA WORLD ✈️</p>
+ <p style="margin-top:8px">SEN BILAN HAR BIR MANZIL — MAXSUS ❤️</p>
+</footer>
+
+<script>
+const destinations=[
+ {id:'turkey',name:'Turkiya',flag:'🇹🇷',city:'Istanbul',photo:'photo-1524231757912-21f4fe3a7200',desc:'Bosfor va tarixiy ko‘chalar.',gift:'Jasmina, Istanbuldagi har bir tonging go‘zal va quvonchli bo‘lsin! ❤️'},
+ {id:'germany',name:'Germaniya',flag:'🇩🇪',city:'Berlin',photo:'photo-1560969184-10fe8719e047',desc:'Tarix va zamonaviylik.',gift:'Orzularing seni eng go‘zal manzillarga olib borsin! ✨'},
+ {id:'spain',name:'Ispaniya',flag:'🇪🇸',city:'Barselona',photo:'photo-1539037116277-4db20889f2d4',desc:'Quyosh va dengiz.',gift:'Hayoting doimo quyoshli kunlarga boy bo‘lsin! ☀️'},
+ {id:'paris',name:'Fransiya',flag:'🇫🇷',city:'Parij',photo:'photo-1499856871958-5b9627545d1a',desc:'Eyfel minorasi va romantika.',gift:'Hayoting Parij chiroqlari kabi porlab tursin! 💗'},
+ {id:'greece',name:'Gretsiya',flag:'🇬🇷',city:'Santorini',photo:'photo-1533105079780-92b9be482077',desc:'Moviy dengiz va oq uylar.',gift:'Har bir kuning dengiz kabi keng va go‘zal bo‘lsin! 💙'},
+ {id:'swiss',name:'Shveytsariya',flag:'🇨🇭',city:'Alp tog‘lari',photo:'photo-1531366936337-7c912a4589a7',desc:'Tog‘lar va tabiat.',gift:'Orzularing tog‘lar kabi baland bo‘lsin! 🏔'},
+ {id:'dubai',name:'Dubay',flag:'🇦🇪',city:'Dubay',photo:'photo-1512453979798-5ea266f8880c',desc:'Yorqin va zamonaviy shahar.',gift:'Eng katta orzularing ham amalga oshsin! ✨'}
+];
+
+let visited=new Set();
+
+function enterSite(){
+ const intro=document.getElementById('intro');
+ intro.classList.add('hide');
+ setTimeout(()=>intro.remove(),900);
+}
+
+function go(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ const target=btn||document.querySelector('[data-page="'+id+'"]');
+ if(target)target.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showDestination(d){
+ visited.add(d.id);
+ updatePassport();
+ document.getElementById('detailTitle').innerText=d.flag+' '+d.name;
+ document.getElementById('detailCity').innerText=d.city;
+ document.getElementById('detailPhoto').src='https://images.unsplash.com/'+d.photo+'?w=1000';
+ document.getElementById('detailDesc').innerText=d.desc;
+ document.getElementById('detailGift').innerText=d.gift;
+ document.getElementById('detailGift').classList.remove('show');
+ go('detail');
+}
+
+const detail=document.createElement('section');
+detail.id='detail';detail.className='page';
+detail.innerHTML=
+ <div class="hero" style="background:linear-gradient(#08081366,#080813dd),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200') center/cover">
+  <div class="hero-content">
+   <div class="subtitle">YANGI MANZIL</div>
+   <h1 class="script" id="detailTitle"></h1>
+   <p id="detailCity"></p>
+   <button class="btn" onclick="revealDestination()">Sirli sovg‘ani och 🎁</button>
+  </div>
+ </div>
+ <div class="card">
+  <img id="detailPhoto" class="photo">
+  <h2 id="detailHeading">Bu manzil seni kutmoqda</h2>
+  <p id="detailDesc"></p>
+  <div id="detailGift" class="reveal"></div>
+  <button class="btn" onclick="go('places')">← Manzillarga qaytish</button>
+ </div>;
+document.querySelector('main').appendChild(detail);
+
+function revealDestination(){
+ const el=document.getElementById('detailGift');
+ el.classList.add('show');
+ for(let i=0;i<12;i++)heart();
+}
+
+function buildDestinations(){
+ const grid=document.getElementById('destinationGrid');
+ grid.innerHTML=destinations.map(d=>
+ <div class="destination">
+ <img loading="lazy" src="https://images.unsplash.com/${d.photo}?w=600" alt="${d.name}">
+ <div class="info">
+ <h3>${d.flag} ${d.name}</h3>
+ <p>${d.city} — ${d.desc}</p>
+ <button class="smallbtn" onclick="showDestination(destinations.find(x=>x.id==='${d.id}'))">Kashf etish →</button>
+ </div></div>).join('');
+}
+
+function updatePassport(){
+ document.getElementById('count').innerText=visited.size+' / 7';
+ document.getElementById('stamps').innerHTML=destinations.map(d=>
+ <div class="stamp" style="opacity:${visited.has(d.id)?1:.2}">
+ ${d.flag}<small>${visited.has(d.id)?'OCHILDI':'SIRLI'}</small></div>
+ ).join('');
+}
+
+function surpriseToast(msg){
+ const t=document.getElementById('toast');
+ t.innerText=msg;t.style.display='block';
+ setTimeout(()=>t.style.display='none',3000);
+}
+
+function openGift(){document.getElementById('giftModal').classList.add('show');for(let i=0;i<20;i++)heart()}
+function closeGift(){document.getElementById('giftModal').classList.remove('show')}
+function openLetter(){document.getElementById('letterReveal').classList.add('show');for(let i=0;i<15;i++)heart()}
+function randomPlace(){
+ const d=destinations[Math.floor(Math.random()*destinations.length)];
+ document.getElementById('randomResult').innerText=d.flag+' '+d.name+' — '+d.city;
+ surpriseToast('Bugungi sirli manziling: '+d.name);
+}
+function heart(){
+ const h=document.createElement('span');
+ h.className='star';h.innerText=['❤️','💗','✨','♡'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.bottom='-20px';
+ h.style.fontSize=(15+Math.random()*20)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+}
+buildDestinations();
+updatePassport();
+setInterval(()=>{if(Math.random()>.5)heart()},2500);
+</script>
+</body>
+</html>
